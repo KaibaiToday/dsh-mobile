@@ -1,78 +1,98 @@
 # dsh-mobile
 
-把 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness)（Node.js/TypeScript 的 agent harness）
-移植到移动端：宿主引擎换成 **QuickJS**（经 txiki.js = QuickJS-ng + libuv），平台能力用原生桥补齐。
+## 项目简介
 
-本仓库包含可行性研究与可运行的 Android 移植工程。当前 npm web profile 已能启动、服务 Web UI 并持久化会话；各能力的发布验收仍按真实 Node、QuickJS 和设备证据分别记录。
+[dsh-mobile](https://github.com/KaibaiToday/dsh-mobile) 是把 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness)（DSH，一个 Node.js/TypeScript 的 agent harness）移植到移动端的工程。宿主不再运行 Node：语言引擎换成经由 txiki.js 提供的 **QuickJS**，Node 内置模块由自有的 host 兼容层补齐，设备能力通过原生桥和 provider 注入。
 
-## 先读什么
+当前工程已经能在 Android x86_64 模拟器上启动 **npm 发布版** DSH 的 web profile，并在真实 WebView、应用 UID 和原生桥路径上验证认证、工作区与会话持久化、文件选择/上传、WebSocket 连接和会话流程。Android 壳可运行；iOS 壳尚未开始。真实 ARM64 手机、完整上游双引擎契约执行器以及部分网络/后台能力仍在验收。
 
-| 你的问题 | 文档 |
-| --- | --- |
-| 这事到底能不能成？QuickJS 还是 Hermes？ | [docs/feasibility/report.md](docs/feasibility/report.md) |
-| 补齐 Node API 要多少人月？上游怎么同步？ | [docs/feasibility/porting-estimate.md](docs/feasibility/porting-estimate.md) |
-| 代码怎么组织？包怎么分？ | [docs/architecture/overview.md](docs/architecture/overview.md) |
-| 移动端 UI/功能怎么适配？ | [docs/architecture/mobile-adaptation.md](docs/architecture/mobile-adaptation.md) |
-| 我要改代码，规则是什么？ | [AGENTS.md](AGENTS.md) |
-| 全部文档 | [docs/README.md](docs/README.md) |
-
-## 一句话结论
-
-> 引擎不是瓶颈，平台层才是。QuickJS 语言层够用（Hermes 缺 async 迭代器），
-> 真正的工作量是把 **23 个 node 模块 / 134 个 API** 在移动端重新实现一遍（≈13.8k 行，5–6 人月）。
-> 架构上可行，因为 DSH 的 capability seam 让"换宿主 = 换 provider"。
-
-## 三道铁律（CI 强制）
-
-```bash
-node scripts/verify-upstream-pristine.mjs   # 上游 20,410 个文件一个字节都没改
-node scripts/check-layering.mjs             # 依赖单向：runtime → host → bridge → providers → profile
-node build/alias-map.mjs                    # 23 modules / 0 unmapped
-node scripts/check-profile-rows.mjs         # profile 的 199 个行 id 仍存在于上游
-node scripts/check-profile-composition.mjs  # 分层 patch 组合：行 id / 包声明 / flag 登记
-node scripts/check-links.mjs                # 文档链接全部可达
-node scripts/check-workspace-layout.mjs     # 根目录无临时文件，原始日志只在 logs/runtime/
-node scripts/check-worklog.mjs              # 日志格式与索引一致
-```
-
-## 目录
-
-```
-AGENTS.md              仓库规则（先读）
-docs/                  可行性 / 架构 / 指南
-logs/                  每个任务一篇工作日志 + 索引
-packages/host/         Node 兼容层，一模块一包；manifest.json 是唯一映射表
-packages/bridge/       原生桥 IDL（TS/Kotlin/Swift 同源）
-packages/providers/    6 个移动 provider（替换实现）
-packages/plugins/      Host 侧定制插件（新增能力）
-packages/client/       浏览器侧定制插件（UI 适配）
-packages/profile-mobile/  唯一允许出现上游插件名的地方
-packages/runtime-txiki/   QuickJS+libuv 的固定版本与交叉编译
-apps/                  Android / iOS 壳
-build/ scripts/ tests/ 打包、门禁、契约与冒烟
-upstream/              上游克隆（只读） + 分析证据 + 引擎实测
-```
+> 核心判断：引擎不是最大瓶颈，平台层才是。DSH 的 service/provider 接缝让“替换宿主”可行，但必须逐项实现并验证 Node 语义。
 
 ## 快速开始
 
+环境要求：Node.js ≥ 22、npm。构建工具链与 Android SDK 留在仓库内的 `.toolchain/`（gitignored），不依赖全局安装，也不修改 `PATH`。
+
 ```bash
-node scripts/fetch-upstream.mjs       # 拉上游克隆（45 MB）
-node scripts/verify-upstream-pristine.mjs --record
-node build/alias-map.mjs              # 看当前实现进度
+# 安装发布版依赖
+npm ci
+
+# 拉取只读上游参照（用于分析、基线校验；不参与产物打包）
+node scripts/fetch-upstream.mjs
+node scripts/verify-upstream-pristine.mjs
+
+# 常用门禁与双引擎规格
+npm run check
+npm run test:engine
 ```
 
-## 当前进度
+- `npm run check` 运行分层、上游基线、`node:*` 映射与 profile 组合、文档链接、日志/工作区布局、工作日志等仓库门禁。
+- `npm run alias:check` 对应 `node build/alias-map.mjs`，用于查看 `node:*` 兼容层覆盖情况。
+- Android 工具链准备、模拟器启动、APK 构建与设备冒烟见[模拟器测试指南](docs/guides/testing-on-emulator.md)及[文档索引](docs/README.md)。
+- **尚未完成**：`npm run test:contract` 会按设计以非零状态退出；上游完整双引擎 Vitest 适配器尚未实现，不能把未执行的契约算作通过。
 
-| 项 | 状态 |
+## 项目目标
+
+1. **上游零 patch**：`upstream/dsh/` 只读，仅用于分析和对照；实际产物依赖来自 npm 的 `@deepseek-ai/dsh`，不修改或复制上游源码来适配移动端。
+2. **在移动端运行真实 DSH**：以 QuickJS + txiki.js 替代 Node，补齐移动闭包所需的 `node:*` 语义，并让 DSH 的 web profile / agent runtime 在 Android 上启动。
+3. **用接缝替换平台能力**：通过 `bridge` IDL 与 DSH provider 替换文件、附件、网络、图片等能力；不支持的能力明确返回 `ENOTSUP`，不伪造成功。
+4. **让结论可复核**：每项能力分别记录 Node、QuickJS、Android 模拟器/转译与真机证据；区分“已实现”“已验收”和“仍待验证”。
+
+## 项目架构
+
+依赖只能单向流动：
+
+```text
+runtime-txiki (0) → host-* (1) → bridge (2) → providers-* (3) → profile-mobile (4)
+```
+
+| 路径 | 职责 |
 | --- | --- |
-| 可行性 + 引擎实测 | ✅ 完成 |
-| 仓库骨架 + 5 道门禁 | ✅ 完成 |
-| 23 个移动闭包 `node:*` 模块 | ✅ manifest 23/23 映射；平台限制与语义按分层测试核实 |
-| 双引擎 host 层 | ✅ Node / QuickJS 15 规格通过；Android 另含原生异步上下文与真实 npm AgentLoop 测试 |
-| Android Web profile | ✅ 独立 fixture 应用 UID 启动，认证、工作区、会话首次写入、双 WebSocket 协议通过 |
-| 移动插件与 provider | ✅ 自有搜索、文件树、附件、网页抓取、能力策略按实际 npm 组合装配；未验收能力仍保持开放 |
-| Android 浏览器交互 | ✅ Java策略71项断言；WebView159外链8项；真实系统picker取消/两文件SHA校验/上传receipt闭环通过 |
-| txiki / APK arm64 构建 | ✅ 已完成；x86 AVD的ARM64转译规格通过，真实ARM64设备仍待验证 |
-| iOS 壳 | ⏳ 未开始，未宣称支持 |
+| `packages/runtime-txiki/` | QuickJS/txiki.js 的固定版本与交叉编译；不含业务 JS |
+| `packages/host/` | Node 兼容层：一个 `node:*` 模块一个包；`manifest.json` 是唯一映射表 |
+| `packages/bridge/` | 原生能力 IDL 与注入点，只有接口，没有平台实现或业务逻辑 |
+| `packages/providers/` | 实现 DSH 服务定义的移动 provider |
+| `packages/plugins/` | Host 侧插件：搜索、prompt、能力策略等移动适配 |
+| `packages/client/` | 浏览器侧插件：移动布局、文件操作入口等 |
+| `packages/profile-mobile/` | 移动 profile 的唯一装配处；按上游行 id 应用替换/屏蔽/适配/新增 patch |
+| `apps/android/` | Android 壳：Activity、WebView、原生桥与 WebView 登录/文件选择集成 |
+| `apps/ios/` | iOS 壳（尚未开始） |
+| `build/`、`scripts/`、`tests/` | 打包、门禁、契约 fixture、引擎/回归/设备冒烟 |
+| `upstream/` | 只读上游克隆（gitignored）、依赖面分析、基线及引擎实测数据 |
 
-当前证据与未完成项保留在本机 `ISSUES/` 目录（按仓库约定不纳入版本控制），另见[无人值守集成日志](logs/2026-12-12-unattended-continuation.md)。上游完整双引擎 Vitest 契约执行器仍未实现，`test:contract` 会明确失败，不以未执行算通过。
+关键约束：
+
+- `host-*` 不 import `@deepseek-ai/dsh-*`；只有 `profile-mobile` 允许出现上游插件名。
+- `packages/host/manifest.json` 同时驱动打包别名、覆盖率和分层检查。
+- 上游源码中的 `node:*` import 不改写；构建期通过别名重定向到自有实现。
+- 临时文件和测试 scratch 统一放 `.tmp/`，原始运行日志统一放 `logs/runtime/YYYY-MM/`；两者均不提交，详见 [AGENTS.md](AGENTS.md)。
+
+## 已实现内容
+
+| 领域 | 当前状态 |
+| --- | --- |
+| 可行性与引擎选择 | 已完成 QuickJS/Hermes/Node 的比较与实测，形成可复核的可行性和工作量评估 |
+| 移动闭包 `node:*` 兼容层 | `manifest.json` 中 23/23 模块已实现（23 done）；Node/QuickJS 15 组规格通过 |
+| Android 运行时 | txiki.js 完成 arm64-v8a / x86_64 交叉编译；x86_64 模拟器实测通过，ARM64 转译路径有通过记录，真实 ARM64 设备仍待验证 |
+| Android Web profile | 在应用 UID 隔离 fixture 中跑通认证、工作区、会话持久化、双 WebSocket、控制 RPC 等协议 |
+| WebView 与文件流程 | 原生登录/外链交接、系统 picker 取消与多选、文件 SHA-256 校验、真实 File 上传与 receipt 闭环已实测 |
+| 移动 provider 与插件 | `fs-mobile`、`attachment-mobile`、`mobile-web-fetch`、`workspace-files-mobile`；搜索、prompt、能力策略及浏览器侧文件操作插件已接入实际组合 |
+| 原生桥与运行时能力 | fs、crypto、zlib、图片、进程、系统和 WebView 等通过 IDL/桥接入；不支持能力显式返回 `ENOTSUP` |
+| 构建与验证 | 可构建、签名 arm64/x86_64 APK；仓库门禁、Node/QuickJS 双引擎规格、JVM/Java 回归及设备冒烟均有记录 |
+
+**仍未完成或仍有限制**：iOS 壳未开始；Office 支持按决定暂缓；真实 ARM64 手机与 OEM/云 provider、部分后台与 Worker 迁移、native fetch 的硬预算/真实出站 HTTPS/代理仍需专项验收。`test:contract` 尚未形成完整双引擎执行证据，因此不会报告为通过。当前证据与未完成项以[工作日志索引](logs/INDEX.md)和[无人值守集成日志](logs/2026-12-12-unattended-continuation.md)为准。
+
+## 其他文档链接
+
+| 文档 | 内容 |
+| --- | --- |
+| [文档索引](docs/README.md) | 全部可行性、架构、指南与日志入口 |
+| [可行性报告](docs/feasibility/report.md) | QuickJS/Hermes 选择、技术路线与风险 |
+| [移植工作量评估](docs/feasibility/porting-estimate.md) | 兼容层 API 范围、人月估算与上游同步策略 |
+| [移动端适配](docs/architecture/mobile-adaptation.md) | 屏蔽、替换、新增三类适配动作分别落在哪里 |
+| [原生桥](docs/architecture/native-bridge.md) | 证书、IDL、注入点与平台能力边界 |
+| [调试指南](docs/guides/debugging.md) | 分层定位、探针方法、症状对照与日志规范 |
+| [模拟器测试指南](docs/guides/testing-on-emulator.md) | 工具链、模拟器、引擎冒烟和 WebView 实测流程 |
+| [仓库规则](AGENTS.md) | 上游只读、依赖方向、日志与临时文件规范 |
+| [工作日志索引](logs/INDEX.md) | 每个任务的决策、实际验证输出与遗留 |
+
+> 部分早期架构与可行性文档写于项目初期，其中的进度数字和“待建”表格是当时快照；当前实现状态以本 README、最近工作日志和可重跑的门禁结果为准。
