@@ -1,0 +1,5 @@
+export * as policy from '../../../packages/plugins/mobile-capability-policy/src/index.ts'
+export * from '../../../packages/plugins/mobile-capability-policy/src/policy.ts'
+export { default as MobilePluginManager } from '../../../packages/plugins/mobile-capability-policy/src/plugin-manager.ts'
+export { default as MobileMcpServerManager } from '../../../packages/plugins/mobile-capability-policy/src/mcp-manager.ts'
+export { default as UnsupportedMobileOffice } from '../../../packages/plugins/mobile-capability-policy/src/office.ts'

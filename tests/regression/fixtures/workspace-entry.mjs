@@ -1,0 +1,7 @@
+export { WorkspaceRegistry } from '../../../node_modules/@deepseek-ai/dsh-workspace/lib/index.js'
+export { WorkspaceCommands } from '../../../node_modules/@deepseek-ai/dsh-api-workspace-controller/src/commands.ts'
+export { defaultWorkspaceDirectory } from '../../../node_modules/@deepseek-ai/dsh-api-workspace-controller/src/default-directory.ts'
+export { DomainFacility } from '../../../node_modules/@deepseek-ai/dsh-storage-domain/lib/index.js'
+export { JsonStorageBackend } from '../../../node_modules/@deepseek-ai/dsh-storage-json/lib/index.js'
+export { Service } from '@deepseek-ai/cordis'
+export * as hostFs from '../../../packages/host/core-fs/src/index.ts'

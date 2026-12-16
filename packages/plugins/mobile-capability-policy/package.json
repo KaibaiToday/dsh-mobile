@@ -1,0 +1,19 @@
+{
+  "name": "@dshm/plugin-mobile-capability-policy",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./plugin-manager": "./src/plugin-manager.ts",
+    "./mcp-manager": "./src/mcp-manager.ts",
+    "./office": "./src/office.ts"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "*",
+    "@deepseek-ai/dsh-tools": "*",
+    "@deepseek-ai/dsh-typert-protocol": "*",
+    "@deepseek-ai/dsh-plugin-manager": "*",
+    "@deepseek-ai/dsh-mcp-manager": "*"
+  }
+}

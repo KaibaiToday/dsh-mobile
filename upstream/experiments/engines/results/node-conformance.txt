@@ -1,0 +1,119 @@
+# engine-identity probe
+# hermes absent
+# navigator.userAgent Node.js/24
+# process.version v24.18.1
+# --- language ---
+PASS|lang.class-private-fields|
+PASS|lang.class-private-methods|
+PASS|lang.class-static-private-methods|
+PASS|lang.class-static-blocks|
+PASS|lang.class-fields-super|
+PASS|lang.private-in-operator|
+PASS|lang.generators|
+PASS|lang.generator-return|
+PASS|lang.optional-chaining|
+PASS|lang.nullish-and-logical-assign|
+PASS|lang.tagged-templates|
+FAIL|lang.template-multiline-raw|returned falsy
+PASS|lang.symbol-iterator|
+PASS|lang.symbol-wellknown|
+PASS|lang.symbol-toPrimitive|
+PASS|lang.map-set|
+PASS|lang.weakmap-weakset|
+PASS|lang.weakref|
+PASS|lang.finalizationregistry|
+PASS|lang.proxy|
+PASS|lang.proxy-revocable|
+PASS|lang.reflect|
+PASS|lang.bigint|
+PASS|lang.regexp-named-groups|
+PASS|lang.regexp-named-backref|
+PASS|lang.regexp-lookbehind|
+PASS|lang.regexp-unicode-property|
+FAIL|lang.regexp-dotall-indices|compile SyntaxError: Invalid or unexpected token
+PASS|lang.regexp-flags-sticky|
+PASS|lang.error-cause|
+PASS|lang.array-at-flat-findLast|
+FAIL|lang.array-toSorted-toReversed|returned falsy
+PASS|lang.array-findLastIndex|
+PASS|lang.object-hasOwn|
+PASS|lang.object-groupBy|
+PASS|lang.structuredClone|
+PASS|lang.spread-rest-destructuring|
+PASS|lang.spread-in-call|
+PASS|lang.string-replaceAll-matchAll|
+PASS|lang.string-at|
+PASS|lang.object-entries-fromEntries|
+PASS|lang.logical-operators|
+PASS|lang.globalThis|
+PASS|lang.numeric-separators|
+PASS|lang.exponent-assign|
+PASS|lang.default-params-destructure|
+PASS|lang.arrow-lexical-this|
+PASS|lang.try-catch-no-binding|
+PASS|lang.typed-arrays|
+PASS|lang.sharedarraybuffer-atomics|
+PASS|lang.date-iso|
+PASS|lang.string-unicode-iteration|
+PASS|lang.eval|
+PASS|lang.new-function|
+PASS|lang.json-roundtrip|
+PASS|lang.number-format-precision|
+PASS|lang.iterator-helpers|
+PASS|lang.promise-withResolvers|
+PASS|lang.set-methods|
+# --- platform globals ---
+PASS|platform.TextEncoder|
+PASS|platform.TextDecoder|
+PASS|platform.URL|
+PASS|platform.URLSearchParams|
+PASS|platform.AbortController|
+PASS|platform.AbortSignal.timeout|
+PASS|platform.EventTarget|
+PASS|platform.performance-now|
+FAIL|platform.performance-memory-rss|returned falsy
+PASS|platform.console|
+PASS|platform.fetch|
+PASS|platform.crypto-getRandomValues|
+PASS|platform.crypto-randomUUID|
+PASS|platform.crypto-subtle|
+PASS|platform.process-env|
+PASS|platform.process-argv|
+PASS|platform.process-exit|
+FAIL|platform.process-hrtime|returned falsy
+PASS|platform.Buffer|
+PASS|platform.require|
+PASS|platform.module|
+PASS|platform.setTimeout|
+PASS|platform.setInterval|
+PASS|platform.clearTimeout|
+PASS|platform.atob-btoa|
+PASS|platform.Blob|
+PASS|platform.ReadableStream|
+PASS|platform.navigator|
+PASS|platform.globalThis-object|
+PASS|platform.setImmediate|
+PASS|platform.import-meta-cjs|
+PASS|platform.URLSearchParams-toString|
+# --- Intl ---
+PASS|intl.present|
+PASS|intl.DateTimeFormat|
+PASS|intl.DateTimeFormat-timeZone|
+PASS|intl.NumberFormat|
+PASS|intl.Locale|
+PASS|intl.PluralRules|
+PASS|intl.Collator|
+PASS|intl.RelativeTimeFormat|
+PASS|intl.ListFormat|
+PASS|intl.Segmenter|
+PASS|intl.getCanonicalLocales|
+FAIL|lang.dynamic-import-available|SyntaxError: Cannot use import statement outside a module
+PASS|lang.async-await|
+PASS|lang.promise-withResolvers-await|
+PASS|lang.async-arrow|
+PASS|lang.queueMicrotask|
+PASS|lang.promise-allSettled-any|
+PASS|lang.async-generators|
+PASS|lang.for-await-of|
+# TOTAL 110 PASS 104 FAIL 6 PARTIAL 0
+# DONE

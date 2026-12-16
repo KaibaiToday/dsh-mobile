@@ -1,0 +1,11 @@
+{
+  "name": "@dshm/host-path",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./posix": "./src/posix.ts",
+    "./win32": "./src/win32.ts"
+  }
+}

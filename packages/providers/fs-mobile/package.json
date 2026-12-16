@@ -1,0 +1,15 @@
+{
+  "name": "@dshm/provider-fs-mobile",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@dshm/bridge": "workspace:*"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/dsh-fs": "workspace:*"
+  }
+}

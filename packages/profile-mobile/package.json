@@ -1,0 +1,31 @@
+{
+  "name": "@dshm/profile-mobile",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "dsh": {
+    "bundle": {
+      "patch": [
+        "./patches/00-providers.patch.yml",
+        "./patches/00-fs-search.patch.yml",
+        "./patches/10-disable.patch.yml",
+        "./patches/20-adapt.patch.yml",
+        "./patches/20-workspace.patch.yml",
+        "./patches/30-extend.patch.yml"
+      ]
+    }
+  },
+  "dependencies": {
+    "@dshm/plugin-mobile-prompt": "workspace:*",
+    "@dshm/plugin-mobile-fs-search": "workspace:*",
+    "@dshm/client-ui-mobile-shell": "workspace:*",
+    "@dshm/provider-fs-mobile": "workspace:*",
+    "@dshm/provider-subprocess-mobile": "workspace:*",
+    "@dshm/provider-sandbox-mobile": "workspace:*",
+    "@dshm/provider-session-query-mobile": "workspace:*",
+    "@dshm/provider-host-mobilebridge": "workspace:*",
+    "@dshm/provider-attachment-mobile": "workspace:*",
+    "@deepseek-ai/dsh-base": "workspace:*",
+    "@dshm/host-buffer": "workspace:*"
+  }
+}

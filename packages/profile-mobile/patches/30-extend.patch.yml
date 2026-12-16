@@ -1,0 +1,11 @@
+# patches/30-extend.patch.yml
+#
+# EXTEND: plugins we add. Nothing here replaces an upstream row unless the id
+# matches one; new ids are ours alone and live in packages/plugins or packages/client.
+
+- insert:
+    - id: mobile-prompt
+      name: '@dshm/plugin-mobile-prompt'
+
+    - id: ui-mobile-shell
+      name: '@dshm/client-ui-mobile-shell'

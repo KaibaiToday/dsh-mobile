@@ -1,0 +1,34 @@
+# Build-time feature flags for the mobile profile.
+#
+# A flag is OFF unless listed in DSHM_FEATURES (comma separated), so a plain
+# build is the smallest working product and tiers are opt-in:
+#
+#   DSHM_FEATURES=web-search,trajectory npm run bundle
+#
+# The composition gate checks two things: every flag named here is used by at
+# least one patch expression, and every flag used by a patch is declared here.
+flags:
+  web-search:
+    default: false
+    gates: [web-search-deepseek, web-deepseek-api]
+    why: needs a provider API key the phone does not ship
+
+  schedule:
+    default: false
+    gates: [schedule, ui-schedule]
+    why: unavailable until a native background delivery provider is implemented; release rejects opt-in
+
+  document-preview:
+    default: false
+    gates: [ui-sidebar-documentpreview]
+    why: the preview pane is desktop-shaped
+
+  trajectory:
+    default: false
+    gates: [ui-trajectory]
+    why: needs horizontal room
+
+  agent-team:
+    default: false
+    gates: [ui-agent-team]
+    why: multi-agent UI is not designed for a phone yet

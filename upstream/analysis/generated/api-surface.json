@@ -1,0 +1,279 @@
+{
+ "closurePackages": 249,
+ "files": 1961,
+ "totalApis": 134,
+ "modules": [
+  {
+   "mod": "fs",
+   "apis": [
+    "accessSync",
+    "chmodSync",
+    "closeSync",
+    "constants",
+    "createReadStream",
+    "existsSync",
+    "globSync",
+    "lstatSync",
+    "mkdirSync",
+    "mkdtempSync",
+    "openSync",
+    "readFileSync",
+    "readSync",
+    "readdirSync",
+    "readlinkSync",
+    "realpathSync",
+    "renameSync",
+    "rmSync",
+    "rmdirSync",
+    "statSync",
+    "unlinkSync",
+    "unwatchFile",
+    "watchFile",
+    "writeFileSync",
+    "writeSync"
+   ],
+   "sites": 1
+  },
+  {
+   "mod": "fs/promises",
+   "apis": [
+    "access",
+    "chmod",
+    "copyFile",
+    "cp",
+    "link",
+    "lstat",
+    "mkdir",
+    "mkdtemp",
+    "open",
+    "opendir",
+    "readFile",
+    "readdir",
+    "readlink",
+    "realpath",
+    "rename",
+    "rm",
+    "rmdir",
+    "stat",
+    "symlink",
+    "truncate",
+    "unlink",
+    "utimes",
+    "writeFile"
+   ],
+   "sites": 0
+  },
+  {
+   "mod": "path",
+   "apis": [
+    "basename",
+    "delimiter",
+    "dirname",
+    "extname",
+    "isAbsolute",
+    "join",
+    "normalize",
+    "parse",
+    "posix",
+    "relative",
+    "resolve",
+    "sep",
+    "toNamespacedPath",
+    "win32"
+   ],
+   "sites": 0
+  },
+  {
+   "mod": "os",
+   "apis": [
+    "arch",
+    "availableParallelism",
+    "constants",
+    "cpus",
+    "devNull",
+    "homedir",
+    "hostname",
+    "platform",
+    "release",
+    "tmpdir",
+    "totalmem",
+    "userInfo"
+   ],
+   "sites": 0
+  },
+  {
+   "mod": "util",
+   "apis": [
+    "getSystemErrorMessage",
+    "getSystemErrorName",
+    "inspect",
+    "isDeepStrictEqual",
+    "parseEnv",
+    "promisify",
+    "types"
+   ],
+   "sites": 0
+  },
+  {
+   "mod": "zlib",
+   "apis": [
+    "constants",
+    "createZstdCompress",
+    "createZstdDecompress",
+    "gzipSync",
+    "zstdCompress",
+    "zstdDecompress",
+    "zstdDecompressSync"
+   ],
+   "sites": 0
+  },
+  {
+   "mod": "module",
+   "apis": [
+    "createRequire",
+    "isBuiltin",
+    "registerHooks",
+    "stripTypeScriptTypes",
+    "syncBuiltinESMExports"
+   ],
+   "sites": 0
+  },
+  {
+   "mod": "worker_threads",
+   "apis": [
+    "Worker",
+    "getEnvironmentData",
+    "parentPort",
+    "setEnvironmentData",
+    "workerData"
+   ],
+   "sites": 0
+  },
+  {
+   "mod": "crypto",
+   "apis": [
+    "createHash",
+    "createHmac",
+    "randomBytes",
+    "randomUUID",
+    "timingSafeEqual"
+   ],
+   "sites": 0
+  },
+  {
+   "mod": "stream",
+   "apis": [
+    "PassThrough",
+    "Readable",
+    "Writable",
+    "pipeline",
+    "promises"
+   ],
+   "sites": 0
+  },
+  {
+   "mod": "vm",
+   "apis": [
+    "Script",
+    "compileFunction",
+    "constants",
+    "createContext",
+    "runInContext"
+   ],
+   "sites": 0
+  },
+  {
+   "mod": "child_process",
+   "apis": [
+    "execFile",
+    "execFileSync",
+    "spawn",
+    "spawnSync"
+   ],
+   "sites": 0
+  },
+  {
+   "mod": "url",
+   "apis": [
+    "fileURLToPath",
+    "pathToFileURL"
+   ],
+   "sites": 0
+  },
+  {
+   "mod": "timers/promises",
+   "apis": [
+    "scheduler",
+    "setTimeout"
+   ],
+   "sites": 0
+  },
+  {
+   "mod": "events",
+   "apis": [
+    "addAbortListener",
+    "once"
+   ],
+   "sites": 0
+  },
+  {
+   "mod": "buffer",
+   "apis": [
+    "Buffer",
+    "constants"
+   ],
+   "sites": 0
+  },
+  {
+   "mod": "net",
+   "apis": [
+    "Socket",
+    "isIP"
+   ],
+   "sites": 0
+  },
+  {
+   "mod": "http",
+   "apis": [
+    "createServer",
+    "validateHeaderValue"
+   ],
+   "sites": 0
+  },
+  {
+   "mod": "https",
+   "apis": [
+    "createServer"
+   ],
+   "sites": 0
+  },
+  {
+   "mod": "perf_hooks",
+   "apis": [
+    "performance"
+   ],
+   "sites": 0
+  },
+  {
+   "mod": "repl",
+   "apis": [
+    "start"
+   ],
+   "sites": 0
+  },
+  {
+   "mod": "async_hooks",
+   "apis": [
+    "AsyncLocalStorage"
+   ],
+   "sites": 0
+  },
+  {
+   "mod": "util/types",
+   "apis": [
+    "isPromise"
+   ],
+   "sites": 0
+  }
+ ]
+}

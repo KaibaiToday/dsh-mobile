@@ -1,0 +1,89 @@
+# dsh-mobile-app bundle patch (DESIGN SKETCH, not shipped code)
+# Derived from dsh-base + dsh-web-app by analysis/derive-mobile-profile.cjs.
+# Every id below exists in those two patches; nothing here is invented.
+
+# 1. Providers that must be reimplemented natively for mobile.
+- insert:
+    - id: attachment-local
+      name: "@deepseek-ai/dsh-attachment-mobile"
+    - id: session-query-sqlite
+      name: "@deepseek-ai/dsh-session-query-mobile"
+    - id: subprocess
+      name: "@deepseek-ai/dsh-subprocess-mobile"
+    - id: sandbox
+      name: "@deepseek-ai/dsh-sandbox-mobile"
+    - id: fs-sandbox
+      name: "@deepseek-ai/dsh-fs-mobile"
+    - id: webserver
+      name: "@deepseek-ai/dsh-host-mobilebridge"
+
+# 2. Rows that a mobile build does not mount.
+
+- id: tool-bash
+  disabled: true
+
+- id: tool-pwsh
+  disabled: true
+
+- id: bash-sandbox
+  disabled: true
+
+- id: pwsh-sandbox
+  disabled: true
+
+- id: shell-env
+  disabled: true
+
+- id: terminal-controller
+  disabled: true
+
+- id: ui-sidebar-terminal
+  disabled: true
+
+- id: ui-sidebar-browser
+  disabled: true
+
+- id: open-in-app
+  disabled: true
+
+- id: ui-open-in-app
+  disabled: true
+
+- id: office-kit
+  disabled: true
+
+- id: skill-office
+  disabled: true
+
+- id: workspace-dependencies
+  disabled: true
+
+- id: desktop-product-telemetry
+  disabled: true
+
+- id: product-analytics
+  disabled: true
+
+- id: plugin-manager
+  disabled: true
+
+- id: tool-plugin-manager
+  disabled: true
+
+- id: hmr
+  disabled: true
+
+- id: config-editor
+  disabled: true
+
+- id: upstream-skills
+  disabled: true
+
+- id: cli-account
+  disabled: true
+
+- id: cordis-inspect-providers
+  disabled: true
+
+- id: plugin-inventory
+  disabled: true

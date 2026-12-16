@@ -1,0 +1,128 @@
+hermes.exe : conformance.js:25:33: warning: Direct call to eval(), but lexical scope is not supported.
+所在位置 行:5 字符: 1
++ & '.\hermes.exe' conformance.js *> (Join-Path $out 'hermes-conformanc ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (conformance.js:... not supported.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+function compile(body) { return eval('(function(){' + body + '\n})'); }
+                                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+# engine-identity probe
+# hermes Bytecode Version=96 Builtins Frozen=false VM Experiments=0 Build=Release GC=hades (concurrent) OSS Release Version=0.12.0 Debugger Enabled=false CommonJS Modules=None
+# navigator.userAgent absent
+# process.version absent
+# --- language ---
+FAIL|lang.class-private-fields|compile SyntaxError: 1:23:private properties are not supported
+FAIL|lang.class-private-methods|compile SyntaxError: 1:23:private properties are not supported
+FAIL|lang.class-static-private-methods|compile SyntaxError: 1:30:private properties are not supported
+FAIL|lang.class-static-blocks|compile SyntaxError: 1:60:invalid property name - must be a string, number or identifier
+FAIL|lang.class-fields-super|compile SyntaxError: 1:13:invalid statement encountered.
+FAIL|lang.private-in-operator|compile SyntaxError: 1:23:private properties are not supported
+PASS|lang.generators|
+PASS|lang.generator-return|
+PASS|lang.optional-chaining|
+PASS|lang.nullish-and-logical-assign|
+PASS|lang.tagged-templates|
+FAIL|lang.template-multiline-raw|returned falsy
+PASS|lang.symbol-iterator|
+FAIL|lang.symbol-wellknown|returned falsy
+PASS|lang.symbol-toPrimitive|
+PASS|lang.map-set|
+PASS|lang.weakmap-weakset|
+FAIL|lang.weakref|returned falsy
+FAIL|lang.finalizationregistry|returned falsy
+PASS|lang.proxy|
+PASS|lang.proxy-revocable|
+PASS|lang.reflect|
+PASS|lang.bigint|
+PASS|lang.regexp-named-groups|
+PASS|lang.regexp-named-backref|
+PASS|lang.regexp-lookbehind|
+PASS|lang.regexp-unicode-property|
+FAIL|lang.regexp-dotall-indices|compile SyntaxError: 1:35:non-terminated string
+PASS|lang.regexp-flags-sticky|
+PASS|lang.error-cause|
+PASS|lang.array-at-flat-findLast|
+FAIL|lang.array-toSorted-toReversed|TypeError: undefined is not a function
+PASS|lang.array-findLastIndex|
+PASS|lang.object-hasOwn|
+FAIL|lang.object-groupBy|returned falsy
+FAIL|lang.structuredClone|returned falsy
+PASS|lang.spread-rest-destructuring|
+PASS|lang.spread-in-call|
+PASS|lang.string-replaceAll-matchAll|
+PASS|lang.string-at|
+PASS|lang.object-entries-fromEntries|
+PASS|lang.logical-operators|
+PASS|lang.globalThis|
+PASS|lang.numeric-separators|
+PASS|lang.exponent-assign|
+PASS|lang.default-params-destructure|
+PASS|lang.arrow-lexical-this|
+PASS|lang.try-catch-no-binding|
+PASS|lang.typed-arrays|
+FAIL|lang.sharedarraybuffer-atomics|returned falsy
+PASS|lang.date-iso|
+PASS|lang.string-unicode-iteration|
+PASS|lang.eval|
+PASS|lang.new-function|
+PASS|lang.json-roundtrip|
+PASS|lang.number-format-precision|
+FAIL|lang.iterator-helpers|returned falsy
+FAIL|lang.promise-withResolvers|returned falsy
+FAIL|lang.set-methods|returned falsy
+# --- platform globals ---
+PASS|platform.TextEncoder|
+FAIL|platform.TextDecoder|returned falsy
+FAIL|platform.URL|returned falsy
+FAIL|platform.URLSearchParams|returned falsy
+FAIL|platform.AbortController|returned falsy
+FAIL|platform.AbortSignal.timeout|returned falsy
+FAIL|platform.EventTarget|returned falsy
+FAIL|platform.performance-now|returned falsy
+FAIL|platform.performance-memory-rss|returned falsy
+FAIL|platform.console|returned falsy
+FAIL|platform.fetch|returned falsy
+FAIL|platform.crypto-getRandomValues|returned falsy
+FAIL|platform.crypto-randomUUID|returned falsy
+FAIL|platform.crypto-subtle|returned falsy
+FAIL|platform.process-env|returned falsy
+FAIL|platform.process-argv|returned falsy
+FAIL|platform.process-exit|returned falsy
+FAIL|platform.process-hrtime|returned falsy
+FAIL|platform.Buffer|returned falsy
+FAIL|platform.require|returned falsy
+FAIL|platform.module|returned falsy
+PASS|platform.setTimeout|
+FAIL|platform.setInterval|returned falsy
+PASS|platform.clearTimeout|
+PASS|platform.atob-btoa|
+FAIL|platform.Blob|returned falsy
+FAIL|platform.ReadableStream|returned falsy
+FAIL|platform.navigator|returned falsy
+PASS|platform.globalThis-object|
+PASS|platform.setImmediate|
+PASS|platform.import-meta-cjs|
+FAIL|platform.URLSearchParams-toString|returned falsy
+# --- Intl ---
+FAIL|intl.present|returned falsy
+FAIL|intl.DateTimeFormat|returned falsy
+FAIL|intl.DateTimeFormat-timeZone|returned falsy
+FAIL|intl.NumberFormat|returned falsy
+FAIL|intl.Locale|returned falsy
+FAIL|intl.PluralRules|returned falsy
+FAIL|intl.Collator|returned falsy
+FAIL|intl.RelativeTimeFormat|returned falsy
+FAIL|intl.ListFormat|returned falsy
+FAIL|intl.Segmenter|returned falsy
+FAIL|intl.getCanonicalLocales|returned falsy
+FAIL|lang.promise-withResolvers-await|returned falsy
+PASS|lang.async-await|
+FAIL|lang.async-generators|SyntaxError: 1:38:async generators are unsupported
+FAIL|lang.for-await-of|SyntaxError: 1:52:for await..of loops are currently unsupported
+FAIL|lang.queueMicrotask|returned falsy
+FAIL|lang.async-arrow|SyntaxError: 1:46:async functions are unsupported
+FAIL|lang.dynamic-import-available|SyntaxError: 1:59:'(' expected in import call
+PASS|lang.promise-allSettled-any|
+# TOTAL 110 PASS 50 FAIL 60 PARTIAL 0
+# DONE

@@ -1,0 +1,16 @@
+{
+  "name": "@dshm/host-fs",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./promises": "./src/promises.ts",
+    "./types": "./src/types.ts"
+  },
+  "dependencies": {
+    "@dshm/host-buffer": "workspace:*",
+    "@dshm/runtime-txiki": "workspace:*",
+    "@dshm/host-stream": "workspace:*"
+  }
+}

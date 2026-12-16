@@ -1,0 +1,7 @@
+cmake_minimum_required(VERSION 3.20)
+project(dshm_image C)
+set(CMAKE_C_STANDARD 11)
+add_executable(dshm_image image.c)
+target_compile_options(dshm_image PRIVATE -Wall -Wextra -Werror -O2)
+target_link_libraries(dshm_image PRIVATE dl z)
+set_target_properties(dshm_image PROPERTIES OUTPUT_NAME "libdshm_image.so")

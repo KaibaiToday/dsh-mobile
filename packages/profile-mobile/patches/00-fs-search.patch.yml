@@ -1,0 +1,4 @@
+# Root search is disabled in web; actual Agent presets insert the mobile suite.
+# Patch name is an identity assertion, never a package rename.
+- id: tool-fs-search
+  disabled: true

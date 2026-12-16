@@ -1,0 +1,13 @@
+# Mobile deployments have no desktop Documents lookup command. Resolve against the
+# injected application home, not /sdcard, the staging directory, or a build-machine path.
+# Keep this separate from feature-gated UI adaptation so the APK can always apply it.
+- id: workspace-controller
+  config:
+    documentsDirectory: !!js process.getBuiltinModule('node:path').join(process.getBuiltinModule('node:os').homedir(), 'Documents')
+
+# QuickJS has no Zstandard provider yet. Keep durable session logs in the upstream
+# supported uncompressed format; do not pretend compression succeeded.
+- id: session-persistence-jsonl
+  config:
+    root: !!js process.getBuiltinModule('node:path').join(process.getBuiltinModule('node:os').homedir(), 'sessions')
+    compression: none

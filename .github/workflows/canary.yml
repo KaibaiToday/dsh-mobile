@@ -1,0 +1,28 @@
+name: canary
+on:
+  schedule: [{ cron: '0 3 * * *' }]
+  workflow_dispatch:
+
+jobs:
+  upstream:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - name: install
+        run: npm ci
+      - name: upstream is pristine
+        run: node scripts/verify-upstream-pristine.mjs
+      - name: layering
+        run: node scripts/check-layering.mjs
+      - name: pull upstream next
+        run: npm view @deepseek-ai/dsh@next version
+      - name: alias coverage
+        run: node build/alias-map.mjs
+      - name: bundle
+        run: node build/bundle.mjs
+      - name: contract tests
+        run: node tests/contract/run.mjs
+      - name: smoke (boot agent loop with a fake model)
+        run: node tests/smoke/run.mjs

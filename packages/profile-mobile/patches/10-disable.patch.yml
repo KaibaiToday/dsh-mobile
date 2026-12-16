@@ -1,0 +1,102 @@
+# patches/10-disable.patch.yml
+#
+# DROP: rows a mobile build never mounts. Each one either needs a capability the
+# platform lacks (PTY, LibreOffice, pnpm) or is desktop-shell plumbing.
+# Keep the rows listed (rather than deleting them) so an upstream reorder cannot
+# silently re-enable a capability we decided against.
+
+- id: tool-bash
+  disabled: true
+
+- id: tool-pwsh
+  disabled: true
+
+- id: bash-sandbox
+  disabled: true
+
+- id: pwsh-sandbox
+  disabled: true
+
+
+- id: terminal-controller
+  disabled: true
+
+- id: ui-sidebar-terminal
+  disabled: true
+
+- id: ui-sidebar-browser
+  disabled: true
+
+- id: open-in-app
+  disabled: true
+
+- id: ui-open-in-app
+  disabled: true
+
+
+
+
+- id: desktop-product-telemetry
+  disabled: true
+
+- id: product-analytics
+  disabled: true
+
+
+
+
+
+# Retired npm rows upstream-skills and cli-account are absent from the shipped web composition.
+
+- id: cordis-inspect-providers
+  disabled: true
+
+# Telemetry exports spans over outbound HTTP through OTel's Node transport, which this host
+# does not have. The capability is observability-only: turning it off removes no user-facing
+# feature, and keeping it would require an OTLP client this platform cannot run.
+- id: otel
+  disabled: true
+
+- id: session-telemetry-otel
+  disabled: true
+# PTC runs guest code in a separate Node process, which this host cannot spawn: iOS forbids
+# fork/exec and Android routes execution through the native bridge. The tool surfaces it
+# backs (workflow, cordis tooling) are therefore unavailable on this platform.
+- id: ptc-runtime
+  disabled: true
+
+- id: workflow-ptc
+  disabled: true
+
+- id: tool-workflow
+  disabled: true
+
+- id: cordis-host-runner
+  disabled: true
+# Credential files are protected by an owner-only mode check, and this host cannot express it:
+# the engine exposes no chmod, and the smoke layout lives on Android's world-writable
+# /data/local/tmp. On a shipped app the OS gives each app its own UID, so the real protection
+# is the app sandbox; until a provider models that, model credentials come from the environment.
+# HMR watches sources and reloads them; there is no editor loop on a device.
+
+# HMR watches the workspace and reloads plugins. There is no editor loop on a device, and the
+# watcher keeps the event loop busy at startup with nothing to react to.
+- id: hmr
+  disabled: true
+
+- id: client-hmr
+  disabled: true
+
+# Office support is deferred by user decision; keep ordinary attachment handling.
+- id: office-kit
+  disabled: true
+
+- id: skill-office
+  disabled: true
+
+# No native background delivery provider yet. Preserve stored task data.
+- id: schedule
+  disabled: true
+
+- id: ui-schedule
+  disabled: true

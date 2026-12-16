@@ -1,0 +1,18 @@
+# patches/00-providers.patch.yml
+#
+# SWAP: the six capabilities a phone cannot provide the way the desktop does.
+# Row ids stay upstream's; only the implementing package changes. Applying this
+# file alone is what makes the tree bootable on a mobile host.
+- insert:
+    - id: attachment-local
+      name: "@deepseek-ai/dsh-attachment-mobile"
+    - id: session-query-sqlite
+      name: "@deepseek-ai/dsh-session-query-mobile"
+    - id: subprocess
+      name: "@deepseek-ai/dsh-subprocess-mobile"
+    - id: sandbox
+      name: "@deepseek-ai/dsh-sandbox-mobile"
+    - id: fs-sandbox
+      name: "@deepseek-ai/dsh-fs-mobile"
+    - id: webserver
+      name: "@deepseek-ai/dsh-host-mobilebridge"

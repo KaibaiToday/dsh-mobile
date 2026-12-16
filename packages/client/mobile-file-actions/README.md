@@ -1,0 +1,5 @@
+# @dshm/client-mobile-file-actions
+
+The mobile Client plugin replaces the profile's upstream file-actions row and registers native-backed file and image save actions through the shared context-menu service. HTTP downloads use same-origin Fetch credentials only; Blob URLs are accepted for authorized in-memory sources. The native picker owns destination selection and returns a completed Android content:// URI after stream flush and close. The URI is not a filesystem path and cannot be passed to Host workspace path operations.
+
+The early HTML bootstrap captures the WebView MessagePort before Cordis plugin startup and relays it when the service is available. Each save is acknowledged one chunk at a time, is limited to 1 GiB, and is cancelled on navigation, abort, timeout, or plugin disposal. Copy-image rejects because this package does not provide an Android clipboard API. Session ZIP download behavior remains owned by its originating UI and may report its existing browser-requested state until that workflow adopts this service.

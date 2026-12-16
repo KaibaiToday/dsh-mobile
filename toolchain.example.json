@@ -1,0 +1,13 @@
+{
+  "$comment": "Copy to %LOCALAPPDATA%\\dshm-toolchain\\toolchain.json and adjust. Paths are relative to `root` unless absolute.",
+  "root": "C:/Users/you/AppData/Local/dshm-toolchain",
+  "tools": {
+    "cmake": "tools/cmake/bin/cmake.exe",
+    "ninja": "tools/ninja/ninja.exe",
+    "python": "tools/python/python.exe"
+  },
+  "ndk": "android-ndk-r27c",
+  "txiki": "txiki.js",
+  "build": "build",
+  "out": "out"
+}

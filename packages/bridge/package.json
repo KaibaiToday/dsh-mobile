@@ -1,0 +1,12 @@
+{
+  "name": "@dshm/bridge",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": { "@dshm/shared-capabilities": "workspace:*" },
+  "exports": {
+    ".": "./src/index.ts",
+    "./idl": "./src/idl.ts",
+    "./image": "./src/image.ts"
+  }
+}

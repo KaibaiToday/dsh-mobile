@@ -1,0 +1,84 @@
+# workspace state
+node_modules/
+.workbuddy/
+.stage/
+.probe-tmp*/
+.probe-tmp-*
+
+# build toolchain (cmake/ninja/python, NDK, txiki.js sources, build trees)
+.toolchain/
+dist/
+dist-*/
+dist-runtime/
+.npm-cache/
+.tools/
+*.tsbuildinfo
+__pycache__/
+*.pyc
+
+# upstream reference clone and archives: fetched, never committed
+upstream/dsh/
+upstream/archive/
+*.tar.gz
+*.tgz
+*.zip
+
+# engine binaries and caches: fetched by the engine lab, too large to commit
+upstream/experiments/engines/cache/
+upstream/experiments/boot-probe/dsh-app-win32.mjs
+upstream/experiments/cache/
+upstream/experiments/engines/bin/
+upstream/experiments/engines/*.exe
+upstream/experiments/engines/*.dll
+upstream/experiments/engines/feat/
+upstream/experiments/engines/feat2/
+upstream/experiments/engines/h013/
+upstream/experiments/engines/h013/
+upstream/experiments/engines/probe/
+upstream/experiments/engines/*.out
+upstream/experiments/engines/*.txt
+
+# native build output
+apps/android/**/build*/
+apps/android/out/
+apps/android/.gradle/
+apps/android/.idea/
+apps/android/local.properties
+apps/ios/**/build/
+apps/ios/**/DerivedData/
+*.a
+*.so
+*.dylib
+*.hbc
+*.class
+*.dex
+*.apk
+*.aab
+*.idsig
+
+# local secrets and signing material
+.env
+.env.*
+!.env.example
+.npmrc
+.netrc
+*.keystore
+*.jks
+*.p12
+*.pfx
+*.key
+*.pem
+id_rsa*
+id_ed25519*
+.debug.keystore
+apps/android/.debug.keystore
+
+# os noise
+.DS_Store
+Thumbs.db
+
+# local logs, captures, and one-off probes
+*.log
+*.out
+.engine-test-*.log
+probe-*.mjs

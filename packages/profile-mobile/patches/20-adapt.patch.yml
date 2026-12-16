@@ -1,0 +1,48 @@
+# patches/20-adapt.patch.yml
+#
+# ADAPT: mobile UI / feature adaptation decided at build time.
+#
+# Every row here is gated by DSHM_FEATURES so one binary can serve several
+# product tiers. Flags are declared in ../features.yml; the composition gate
+# fails if an expression references an undeclared flag.
+#
+# Expression shape:
+#   disabled: !!js "!__features.has('terminal')"
+# release-composition.mjs resolves these expressions to boolean values before boot.
+
+- id: ui-sidebar-documentpreview
+  # Preview tab is desktop-shaped (wide pane); phones open files in a full screen route.
+  disabled: !!js "!__features.has('document-preview')"
+
+- id: ui-trajectory
+  # Trajectory rail needs horizontal room; off unless the product opts in.
+  disabled: !!js "!__features.has('trajectory')"
+
+- id: ui-agent-team
+  disabled: !!js "!__features.has('agent-team')"
+
+- id: schedule
+  # Phone reminders are useful, but only when the shell implements local notifications.
+  disabled: !!js "!__features.has('schedule')"
+
+- id: ui-schedule
+  disabled: !!js "!__features.has('schedule')"
+
+- id: web-search-deepseek
+  # Search needs a provider key the phone does not ship; enable per build.
+  disabled: !!js "!__features.has('web-search')"
+
+- id: web-deepseek-api
+  disabled: !!js "!__features.has('web-search')"
+
+- id: tool-web
+  # HTTP fetch is independent of the optional search API key.
+  disabled: false
+
+- id: system-prompt
+  config:
+    # Phone agents must not promise desktop affordances (terminal, multi-window).
+    personaPrefix: >-
+      You are a coding assistant running on a phone. The user's hands and screen are small:
+      prefer short answers, ask before long operations, and never assume a terminal, a
+      browser window, or a second display exists.

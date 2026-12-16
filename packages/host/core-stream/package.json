@@ -1,0 +1,14 @@
+{
+  "name": "@dshm/host-stream",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./promises": "./src/promises.ts",
+    "./web": "./src/web.ts"
+  },
+  "dependencies": {
+    "@dshm/host-events": "workspace:*"
+  }
+}

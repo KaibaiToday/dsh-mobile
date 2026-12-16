@@ -1,0 +1,13 @@
+{
+  "name": "@dshm/plugin-mobile-prompt",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "*",
+    "@deepseek-ai/dsh-system-prompt": "*"
+  }
+}

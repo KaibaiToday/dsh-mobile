@@ -1,0 +1,11 @@
+{
+  "extends": "../../../upstream/dsh/tsconfig.base.client.json",
+  "compilerOptions": { "rootDir": "src", "outDir": "lib/types" },
+  "include": ["src"],
+  "references": [
+    { "path": "../../../upstream/dsh/vendor/cordis" },
+    { "path": "../../../upstream/dsh/packages/client/ui-context-menu/tsconfig.json" },
+    { "path": "../../../upstream/dsh/packages/client/ui-file-actions/tsconfig.json" },
+    { "path": "../../../upstream/dsh/packages/client/locale/tsconfig.client.json" }
+  ]
+}

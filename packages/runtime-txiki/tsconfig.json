@@ -1,0 +1,13 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "outDir": "../../dist-runtime",
+    "rootDir": "src",
+    "declaration": false,
+    "noEmit": false
+  },
+  "include": [
+    "src/**/*.ts"
+  ]
+}

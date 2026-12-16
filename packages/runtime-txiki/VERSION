@@ -1,0 +1,21 @@
+# Pinned runtime inputs. CI must build from these, never from a moving branch.
+
+txiki.js      c13adc667e3e7761ff4d0c12a6ea34efceb4e1ea   (master, 2026-11-15)
+
+# Submodule commits recorded by that txiki tree; the carried patches under
+# patches/ only apply to these exact trees, so they are pinned too.
+deps/libuv          dd9f081cc55a4d83e2a976848d074f28ee5f34eb
+deps/quickjs        7b5f588e0f9b643e2996f291bfc861abeaceddc2
+deps/mimalloc       a5969c54000f44cd45968e830f6482592373cb0e
+deps/mbedtls        068ff080b369adfac81509f9b57b2afabaf82dc5   (built from the 3.6.7 release archive)
+deps/libwebsockets  5f39aa483715b813f4d85a692fcb361b5d8d0c1b   (5.1.0)
+
+# Toolchain used for the first successful build (see docs/architecture/build-pipeline.md):
+#   Android NDK r27c, CMake 4.4.4, Ninja 1.13.2, Python 3.12.10
+#   -DANDROID_ABI=arm64-v8a -DANDROID_PLATFORM=android-28
+
+# Local patches applied to the txiki.js source tree (not upstream changes):
+#   scripts/patch-txiki-sync-fs.mjs  - adds readFileSync/writeFileSync/readDirSync/
+#     unlinkSync/rmdirSync/accessSync/renameSync/copyFileSync/realPathSync/chmodSync.
+#     DSH's initProfile calls mkdirSync before anything awaits, so the async-only
+#     API is not enough. Re-run the script if the source tree is re-extracted.
