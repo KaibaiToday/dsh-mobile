@@ -5,6 +5,7 @@ import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { parseArgs } from 'node:util'
 import { loadToolchain } from './toolchain.mjs'
+import { runtimeLogPath } from './workspace-paths.mjs'
 
 const ROOT = dirname(dirname(fileURLToPath(import.meta.url)))
 const ABI = 'arm64-v8a'
@@ -77,7 +78,7 @@ async function main() {
     return result.stdout.split(/\r?\n/).some(line => line.split(/\s+/)[0] === serial)
   }
   let launch
-  const log = join(env.ANDROID_EMULATOR_HOME, `${mode}.log`)
+  const log = runtimeLogPath('emulator-' + mode + '.log')
   if (!devices()) {
     mkdirSync(env.ANDROID_EMULATOR_HOME, { recursive: true })
     const fd = openSync(log, 'a')

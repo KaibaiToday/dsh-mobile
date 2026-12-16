@@ -2,14 +2,12 @@
 node_modules/
 .workbuddy/
 .stage/
-.probe-tmp*/
-.probe-tmp-*
+.tmp/
 
 # build toolchain (cmake/ninja/python, NDK, txiki.js sources, build trees)
 .toolchain/
 dist/
 dist-*/
-dist-runtime/
 .npm-cache/
 .tools/
 *.tsbuildinfo
@@ -32,7 +30,6 @@ upstream/experiments/engines/*.exe
 upstream/experiments/engines/*.dll
 upstream/experiments/engines/feat/
 upstream/experiments/engines/feat2/
-upstream/experiments/engines/h013/
 upstream/experiments/engines/h013/
 upstream/experiments/engines/probe/
 upstream/experiments/engines/*.out
@@ -70,15 +67,13 @@ apps/ios/**/DerivedData/
 *.pem
 id_rsa*
 id_ed25519*
-.debug.keystore
-apps/android/.debug.keystore
 
 # os noise
 .DS_Store
 Thumbs.db
 
-# local logs, captures, and one-off probes
+# raw local logs belong under logs/runtime/YYYY-MM/; worklogs stay tracked
+logs/runtime/*
+!logs/runtime/README.md
 *.log
 *.out
-.engine-test-*.log
-probe-*.mjs

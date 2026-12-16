@@ -5,6 +5,7 @@ import { test } from 'node:test'
 import { createRequire } from 'node:module'
 import { bundleFixture } from '../helpers/bundle-fixture.mjs'
 import { createNodeFsProvider } from '../smoke/fs-provider-node.mjs'
+import { createTempDir } from '../../scripts/workspace-paths.mjs'
 
 const api = await bundleFixture(new URL('./fixtures/mobile-search-entry.mjs', import.meta.url), {
   'node:fs/promises': 'packages/host/core-fs/src/promises.ts',
@@ -12,9 +13,7 @@ const api = await bundleFixture(new URL('./fixtures/mobile-search-entry.mjs', im
   '@deepseek-ai/dsh-llm': 'node_modules/@deepseek-ai/dsh-llm/src/error.ts',
 })
 async function fixture(t) {
-  const base = path.resolve('.probe-tmp')
-  fs.mkdirSync(base, { recursive: true })
-  const root = fs.mkdtempSync(path.join(base, 'mobile-search-中文-'))
+  const root = createTempDir('mobile-search-中文-')
   const write = (name, text) => { const file = path.join(root, name); fs.mkdirSync(path.dirname(file), { recursive: true }); fs.writeFileSync(file, text); return file }
   write('a.ts', 'needle\r\n中文 needle\r\n')
   write('src/deep/b.ts', 'needle\n')

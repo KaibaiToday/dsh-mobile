@@ -31,6 +31,7 @@ node build/alias-map.mjs                    # 23 modules / 0 unmapped
 node scripts/check-profile-rows.mjs         # profile 的 199 个行 id 仍存在于上游
 node scripts/check-profile-composition.mjs  # 分层 patch 组合：行 id / 包声明 / flag 登记
 node scripts/check-links.mjs                # 文档链接全部可达
+node scripts/check-workspace-layout.mjs     # 根目录无临时文件，原始日志只在 logs/runtime/
 node scripts/check-worklog.mjs              # 日志格式与索引一致
 ```
 

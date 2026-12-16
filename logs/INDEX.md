@@ -4,7 +4,9 @@
 
 | 日期 | 任务 | 状态 | 范围 |
 | --- | --- | --- | --- |
+| 2026-12-16 | [clean-unused-temporary-probe-and-smoke-artifacts](2026-12-16-clean-temp-smoke-artifacts.md) | done | chore |
 | 2026-12-16 | [initialize-git-repository-and-sanitize-before-upload](2026-12-16-initialize-github-repo.md) | done | chore |
+| 2026-12-16 | [standardize-workspace-log-and-temporary-directories](2026-12-16-standardize-log-and-temp-dirs.md) | done | chores, docs, test |
 | 2026-12-12 | [Android WP08 文件选择与 WP10 普通外链边界](2026-12-12-android-browser-integration.md) | partial | android |
 | 2026-12-12 | [附件原子发布可选 native bridge 接缝](2026-12-12-attachment-publication.md) | done | - |
 | 2026-12-12 | [WP-03 文件日志恢复语义核实与硬化（task-2）](2026-12-12-fs-recovery-hardening.md) | done | - |

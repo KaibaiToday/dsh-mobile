@@ -8,10 +8,11 @@
 //      so it is spawned with cwd set to the spec's directory.
 //   2. the runner compares the two outputs; a difference is a portability bug.
 import { spawnSync } from 'node:child_process'
-import { readdirSync, existsSync, openSync, closeSync, readFileSync, rmSync, mkdirSync, mkdtempSync } from 'node:fs'
+import { readdirSync, existsSync, openSync, closeSync, readFileSync, rmSync } from 'node:fs'
 import { build } from 'esbuild'
 import { join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { createTempDir } from './workspace-paths.mjs'
 
 const ROOT = dirname(dirname(fileURLToPath(import.meta.url)))
 const SUITES = [
@@ -48,8 +49,8 @@ const summary = (out) => {
 
 // This host's sandbox denies piped stdio (EPERM on named pipes), so each run
 // writes to a file and we read it back. Redirecting to a real fd is file I/O.
-function run(label, file, args, cwd) {
-  const logFile = join(ROOT, '.engine-test-' + label + '.log')
+function run(label, file, args, cwd, logDirectory) {
+  const logFile = join(logDirectory, label + '.log')
   const fd = openSync(logFile, 'w')
   let status = 0
   try {
@@ -70,8 +71,7 @@ const qjs = findQjs()
 let allPass = true
 let quickjsSeen = false
 
-mkdirSync(join(ROOT, '.probe-tmp'), { recursive: true })
-const temporary = mkdtempSync(join(ROOT, '.probe-tmp/engine-specs-'))
+const temporary = createTempDir('engine-specs-')
 try {
 for (const suite of SUITES) {
   console.log('### ' + suite.name)
@@ -80,9 +80,9 @@ for (const suite of SUITES) {
   const bundled = join(temporary, suite.name + '.mjs')
   await build({ entryPoints: [join(ROOT, suite.dir, suite.file)], outfile: bundled,
     bundle: true, format: 'esm', platform: 'neutral', target: 'es2022', logLevel: 'warning' })
-  const nodeRun = run(suite.name + '-node', process.execPath, [bundled], ROOT)
+  const nodeRun = run(suite.name + '-node', process.execPath, [bundled], ROOT, temporary)
   const qjsRun = qjs
-    ? run(suite.name + '-quickjs', qjs, [bundled], temporary)
+    ? run(suite.name + '-quickjs', qjs, [bundled], temporary, temporary)
     : { label: 'quickjs', out: '', pass: null, checks: '-', failures: '-', error: 'qjs binary not found (set DSHM_QJS)' }
   for (const r of [nodeRun, qjsRun]) {
     console.log('  ' + r.label.replace(suite.name + '-', '').padEnd(8) + ' checks: ' + r.checks + ', failures: ' + r.failures + ', pass: ' + r.pass)

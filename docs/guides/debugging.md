@@ -83,7 +83,7 @@ adb shell "grep -E 'BOOT FAILED|import fail|root context|entries=' /data/local/t
 出问题的往往是一个具体能力。写 20 行独立脚本只测它：
 
 ```js
-// dist-dsh/probe-serve.mjs
+// .tmp/probes/probe-serve.mjs
 const tjs = globalThis.tjs
 for (const [label, options] of [
   ['port only', { port: 8137, fetch: () => new Response('ok') }],
@@ -102,7 +102,7 @@ for (const [label, options] of [
 
 ```js
 import { posix } from 'node:path'
-import * as host from './../dist-host/core-path.js'
+import * as host from '../../dist-host/core-path.js'
 for (const [spec, base] of [['/', '/a/b'], ['/./', '/a/b'], ['/x/', '/a/b']]) {
   const expected = posix.resolve(posix.normalize(posix.join(base, spec)))
   const actual = host.resolve(host.normalize(host.join(base, spec)))
@@ -181,3 +181,5 @@ npm run log:new my-task-slug    # 生成骨架
 npm run log:index               # 重建索引
 npm run check:worklog           # 源码比日志新就失败
 ```
+
+原始命令输出不要留在仓库根目录：写到 `logs/runtime/YYYY-MM/<name>.log`（gitignored；目录说明见 [logs/runtime/README.md](../../logs/runtime/README.md)）。一次性的探针脚本、截取文件和测试 scratch 统一放 `.tmp/<task-slug>/`，也不要提交。收尾运行 `node scripts/check-workspace-layout.mjs` 确认根目录没有泄漏。

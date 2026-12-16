@@ -3,16 +3,15 @@
 import assert from 'node:assert/strict'
 import { spawn, execFileSync } from 'node:child_process'
 import { randomUUID, X509Certificate, createPrivateKey } from 'node:crypto'
-import { readFileSync, mkdirSync, mkdtempSync, rmSync } from 'node:fs'
+import { readFileSync, rmSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { request as httpsRequest } from 'node:https'
 import { request as httpRequest } from 'node:http'
 import { createInterface } from 'node:readline'
-import { fileURLToPath } from 'node:url'
-import { join, resolve } from 'node:path'
+import { join, resolve, sep } from 'node:path'
 import { loadToolchain } from '../../scripts/toolchain.mjs'
 import { hostSourceAliases } from '../../build/host-map.mjs'
-const root = fileURLToPath(new URL('../../', import.meta.url))
+import { createTempDir, ROOT as root, TMP_ROOT } from '../../scripts/workspace-paths.mjs'
 const tools = loadToolchain()
 const prepareOnly = process.argv.includes('--prepare-only')
 const serial = process.argv.slice(2).find(arg => !arg.startsWith('--')) ?? 'emulator-5554'
@@ -26,8 +25,7 @@ assert(x509.checkPrivateKey(createPrivateKey(key)))
 assert(x509.verify(new X509Certificate(ca).publicKey))
 assert.equal(x509.checkIP('127.0.0.1'), '127.0.0.1')
 assert(Date.now() > Date.parse(x509.validFrom) && Date.now() < Date.parse(x509.validTo), 'test fixture certificate is not currently valid')
-mkdirSync(join(root, '.probe-tmp'), { recursive: true })
-const temporary = mkdtempSync(join(root, '.probe-tmp/native-https-'))
+const temporary = createTempDir('native-https-')
 const remote = '/data/local/tmp/dshm-https-' + randomUUID()
 const adbPath = join(tools.root, 'android-sdk/platform-tools/adb.exe')
 const adb = (...args) => execFileSync(adbPath, ['-s', serial, ...args], { encoding: 'utf8', timeout: 20000 })
@@ -109,6 +107,6 @@ try {
     assert.equal(adb('shell', 'realpath', remote).trim(), remote)
     adb('shell', 'rm', '-rf', remote)
   }
-  assert(resolve(temporary).startsWith(resolve(root, '.probe-tmp') + '\\'))
+  assert(resolve(temporary).startsWith(resolve(TMP_ROOT) + sep))
   rmSync(temporary, { recursive: true, force: true })
 }

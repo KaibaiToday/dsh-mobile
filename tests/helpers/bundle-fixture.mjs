@@ -1,17 +1,15 @@
-import { mkdirSync, mkdtempSync, rmSync } from 'node:fs'
+import { rmSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { join, resolve } from 'node:path'
 import { spawnSync } from 'node:child_process'
 import { fileURLToPath, pathToFileURL } from 'node:url'
+import { createTempDir, ROOT as root } from '../../scripts/workspace-paths.mjs'
 
 const require = createRequire(import.meta.url)
-const root = fileURLToPath(new URL('../../', import.meta.url))
 
 /** Build sources with host aliases without the captured pipes forbidden by the Windows sandbox. */
 export async function bundleFixture(entry, aliases = {}, external = []) {
-  const temporaryRoot = join(root, '.probe-tmp')
-  mkdirSync(temporaryRoot, { recursive: true })
-  const directory = mkdtempSync(join(temporaryRoot, 'dshm-regression-'))
+  const directory = createTempDir('dshm-regression-')
   const output = join(directory, 'fixture.mjs')
   const executable = require.resolve(`@esbuild/${process.platform}-${process.arch}/${process.platform === 'win32' ? 'esbuild.exe' : 'bin/esbuild'}`)
   const defaults = Object.fromEntries(['events', 'buffer', 'stream'].map(name => [

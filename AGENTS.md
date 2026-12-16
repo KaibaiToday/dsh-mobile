@@ -80,7 +80,18 @@ node scripts/toolchain.mjs                  # 当前解析出的工具路径与�
 | `scripts/` | 门禁与工具脚本 | 运行时依赖 |
 | `tests/contract`, `tests/smoke` | 借用上游测试、冒烟 | 新的期望值 |
 | `docs/` | 结论、架构、指南 | 会过期的截图 |
-| `logs/` | 每个任务一篇日志 + 自动索引 | 手改 `INDEX.md` |
+| `.tmp/` | 临时探针、测试 scratch、一次性编译输出（gitignored） | 可提交产物、长期日志、秘密 |
+| `logs/` | 每个任务一篇日志 + 自动索引；本机原始日志只在 `logs/runtime/YYYY-MM/`（gitignored） | 手改 `INDEX.md`；在 `logs/` 根或仓库根写 `*.log`/`*.out` |
+
+## 临时文件与日志：根目录不是草稿纸
+
+仓库根目录只保留源码入口、配置、说明和明确的项目目录。**除根目录已有的受版本控制文件外，不得在根目录新建或遗留临时文件、临时目录、日志、截图、抓包或备份。**
+
+- **临时文件统一进 `.tmp/`**：一次性的探针脚本、patch 实验、抓包/截图、测试 scratch、临时编译输出与备份放到 `.tmp/<task-slug>/`，它整体 gitignored。脚本和测试用 `scripts/workspace-paths.mjs` 的 `createTempDir()` / `TMP_ROOT`，不要恢复到 `.probe-tmp*` 或 cwd 相对路径。任务结束删掉不再需要的临时内容。
+- **原始日志统一进 `logs/runtime/YYYY-MM/`**：build、emulator、npm、smoke、dev-web、测试运行等原始输出，写到 `logs/runtime/YYYY-MM/<name>.log`；可用 `scripts/workspace-paths.mjs` 的 `runtimeLogPath()`，或先 `mkdir -p` 再重定向。此目录除 `README.md` 外 gitignored，**不要提交**。根目录和 `logs/` 根目录不得新增 `*.log` / `*.out`。
+- **工作日志仍在 `logs/`**：只有 `logs/YYYY-MM-DD-<slug>.md` 和 `logs/INDEX.md` 是受版本控制的正式记录；不要把它们移进 `logs/runtime/`。
+- **不要隐藏垃圾**：不要新增 ignore 规则让根目录临时文件“消失”，也不要把一次性探针直接当正式测试提交。要保留的结论写进 tracked tests、docs 或工作日志。
+- **收尾自查**：运行 `node scripts/check-workspace-layout.mjs` 应为 `workspace layout OK`；`git status --short` 不应出现意外的根目录条目。
 
 ## 动手前后的固定动作
 
@@ -94,8 +105,9 @@ node build/alias-map.mjs
 node scripts/check-profile-rows.mjs
 node scripts/check-profile-composition.mjs
 node scripts/check-links.mjs
+node scripts/check-workspace-layout.mjs
 
-# 改之后：同样五条 + 相关测试
+# 改之后：同样门禁 + 相关测试
 node --test packages/host/<pkg>            # 单包单测
 node tests/contract/run.mjs <upstream pkg> # 契约测试
 node tests/smoke/run.mjs                   # 冒烟
@@ -159,6 +171,7 @@ node scripts/check:worklog:strict           # 源码比日志新就失败
 | 正文四小节 | `## 目标` / `## 做了什么` / `## 验证` / `## 遗留` |
 | 验证一节 | 贴**实际命令与关键输出**，不要写"测试通过" |
 | 遗留一节 | 没做完的、有风险的、下次先看的；没有就写"无" |
+| 工作区收纳 | 临时文件只在 `.tmp/`；原始日志只在 `logs/runtime/YYYY-MM/`；根目录无新增临时文件 |
 
 写"为什么"和"踩了什么坑"，不写"完成了 XX 功能"——后者看 git diff 就知道。
 
@@ -191,6 +204,9 @@ node scripts/check-profile-composition.mjs   # 行 id / 包声明 / flag 登记
 | 在 patch 里用未登记的 feature flag | `check-profile-composition` 会红，且默认构建会静默少能力 |
 | 修改机器 PATH 或做全局安装 | 工具链必须留在 `.toolchain/`，路径走配置文件；见铁律 4 |
 | 任务结束不写日志 | 下次接手的人（或 agent）不知道你为什么这么改、验证过什么、留了什么坑 |
+| 在仓库根目录新建或遗留临时文件/脚本/日志/截图 | 根目录只保留源码入口与明确目录；临时文件放 `.tmp/<task-slug>/`，原始日志放 `logs/runtime/YYYY-MM/` |
+| 在仓库根或 `logs/` 根写 `*.log`/`*.out` | 原始日志只允许落在 `logs/runtime/YYYY-MM/`，且不提交；正式记录只有 `logs/*.md` |
+| 把 `.tmp/`、`logs/runtime/` 的内容或一次性探针提交 | 这些是本机临时物；结论写进 tracked tests、docs 或工作日志 |
 
 ## 当前状态
 

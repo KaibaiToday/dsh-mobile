@@ -16,6 +16,8 @@ jobs:
         run: node scripts/verify-upstream-pristine.mjs
       - name: layering
         run: node scripts/check-layering.mjs
+      - name: workspace layout
+        run: node scripts/check-workspace-layout.mjs
       - name: pull upstream next
         run: npm view @deepseek-ai/dsh@next version
       - name: alias coverage

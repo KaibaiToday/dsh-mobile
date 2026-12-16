@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { mkdirSync, mkdtempSync, writeFileSync, rmSync } from 'node:fs'
-import { resolve, join } from 'node:path'
+import { mkdirSync, writeFileSync, rmSync } from 'node:fs'
+import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { createRequire } from 'node:module'
 import { Context } from '@deepseek-ai/cordis'
@@ -12,14 +12,14 @@ import AgentPresets from '@deepseek-ai/dsh-agent-preset-registry'
 import * as Group from '@deepseek-ai/cordis-plugin-group'
 import { mobilePresetsPatch } from '../../packages/profile-mobile/mobile-presets.mjs'
 import { bundleFixture } from '../helpers/bundle-fixture.mjs'
+import { createTempDir } from '../../scripts/workspace-paths.mjs'
 const { parse } = createRequire(import.meta.url)('../../.tools/node_modules/yaml')
 const options = { customTags: [{ tag: 'tag:yaml.org,2002:js', resolve: value => value }] }
 const search = await bundleFixture(new URL('./fixtures/profile-search-entry.mjs', import.meta.url), {}, ['@deepseek-ai/*'])
 const declarations = parse(mobilePresetsPatch(fileURLToPath(new URL('../../node_modules/@deepseek-ai/dsh-web-app/', import.meta.url))), options)[0].insert
 
 for (const declaration of declarations) test(`${declaration.config.id} mounts actual search module and executes registered tools`, async t => {
-  mkdirSync(resolve('.probe-tmp'), { recursive: true })
-  const root = mkdtempSync(resolve('.probe-tmp/profile-mount-'))
+  const root = createTempDir('profile-mount-')
   writeFileSync(join(root, '.中文.txt'), 'needle 中文\n')
   mkdirSync(join(root, 'SharedStorage')); writeFileSync(join(root, 'SharedStorage', 'item.txt'), 'needle\n')
   const ctx = new Context()

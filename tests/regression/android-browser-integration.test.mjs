@@ -1,9 +1,10 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFile, writeFile, mkdir, mkdtemp, readdir } from 'node:fs/promises';
+import { readFile, writeFile, mkdir, readdir, rm } from 'node:fs/promises';
 import { spawnSync } from 'node:child_process';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { createTempDir } from '../../scripts/workspace-paths.mjs';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const source = path.join(root, 'apps/android/app/src/main/java/com/dshm/harness');
@@ -189,8 +190,9 @@ public class BrowserChecks {
 }
 `;
 
-test('Android browser policies and actual picker lifecycle run on isolated JVM with provider stubs', async () => {
-  const scratch = await mkdtemp(path.join(root, '.probe-tmp-android-browser-'));
+test('Android browser policies and actual picker lifecycle run on isolated JVM with provider stubs', async (t) => {
+  const scratch = createTempDir('android-browser-');
+  t.after(() => rm(scratch, { recursive: true, force: true }));
   const files = [];
   for (const [name, text] of Object.entries({ ...stubs, 'com/dshm/harness/BrowserChecks.java': harness })) {
     const file = path.join(scratch, name);
@@ -204,12 +206,13 @@ test('Android browser policies and actual picker lifecycle run on isolated JVM w
   console.log(output.trim());
 });
 
-test('all production Android Java sources compile against configured Android SDK', async () => {
+test('all production Android Java sources compile against configured Android SDK', async (t) => {
   const sdk = path.resolve(config.root, config['android-sdk']);
   const platforms = await readdir(path.join(sdk, 'platforms'));
   const platform = platforms.filter(x => /^android-\d+$/.test(x)).sort((a, b) => Number(b.slice(8)) - Number(a.slice(8)))[0];
   assert.ok(platform, 'configured SDK needs an installed platform');
-  const scratch = await mkdtemp(path.join(root, '.probe-tmp-android-browser-compile-'));
+  const scratch = createTempDir('android-browser-compile-');
+  t.after(() => rm(scratch, { recursive: true, force: true }));
   const files = (await readdir(source)).filter(x => x.endsWith('.java')).map(x => path.join(source, x));
   run('javac', ['-encoding', 'UTF-8', '-source', '8', '-target', '8', '-classpath', path.join(sdk, 'platforms', platform, 'android.jar'), '-d', scratch, ...files]);
   console.log('production Java compilation: ' + files.length + ' sources / ' + platform);

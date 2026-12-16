@@ -1,17 +1,18 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import * as nativeFs from 'node:fs/promises'
-import { mkdtempSync, rmSync, readdirSync } from 'node:fs'
+import { rmSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
 import { bundleFixture } from '../helpers/bundle-fixture.mjs'
 import { createNodeFsProvider } from '../smoke/fs-provider-node.mjs'
+import { createTempDir } from '../../scripts/workspace-paths.mjs'
 const api = await bundleFixture(new URL('./fixtures/fs-local-entry.mjs', import.meta.url), {
   'node:fs': 'packages/host/core-fs/src/index.ts',
   'node:fs/promises': 'packages/host/core-fs/src/promises.ts',
 }, ['@deepseek-ai/dsh-fs', 'koffi'])
 
 test('upstream atomic write and bounded reads work through mobile host fs', async t => {
-  const directory = mkdtempSync(join('.probe-tmp', 'fs-local-'))
+  const directory = createTempDir('fs-local-')
   t.after(() => rmSync(directory, { recursive: true, force: true }))
   const previous = Object.getOwnPropertyDescriptor(globalThis, 'tjs')
   Object.defineProperty(globalThis, 'tjs', { configurable: true, value: {

@@ -1,19 +1,19 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import * as native from 'node:fs/promises'
-import { mkdirSync, mkdtempSync, rmSync } from 'node:fs'
-import { join, resolve } from 'node:path'
+import { rmSync } from 'node:fs'
+import { join } from 'node:path'
 import { createHash } from 'node:crypto'
 import { bundleFixture } from '../helpers/bundle-fixture.mjs'
 import { createNodeFsProvider } from '../smoke/fs-provider-node.mjs'
+import { createTempDir } from '../../scripts/workspace-paths.mjs'
 
 const api = await bundleFixture(new URL('./fixtures/attachment-host-entry.mjs', import.meta.url), {
   'node:fs/promises': 'packages/host/core-fs/src/promises.ts',
   '@dshm/bridge': 'packages/bridge/src/index.ts',
 }, ['@deepseek-ai/*'])
 function fixture(t) {
-  mkdirSync('.probe-tmp', { recursive: true })
-  const directory = resolve(mkdtempSync(join('.probe-tmp', 'attachment-host-')))
+  const directory = createTempDir('attachment-host-')
   const state = { active: 0, writes: [], fail: false, links: 0 }
   const previousBridge = Object.getOwnPropertyDescriptor(globalThis, '__dshmNative')
   Object.defineProperty(globalThis, '__dshmNative', { configurable: true, value: {} })

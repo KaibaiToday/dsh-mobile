@@ -1,6 +1,16 @@
-# logs — 工作日志
+# logs — 工作日志与原始日志
 
 每个任务结束时写一篇，落在 `logs/YYYY-MM-DD-<slug>.md`。这是**唯一**要求：没有日志的任务等于没做完。
+
+## 目录约定
+
+| 路径 | 内容 | 是否提交 |
+| --- | --- | --- |
+| `logs/YYYY-MM-DD-<slug>.md` | 任务工作日志 | 提交 |
+| `logs/INDEX.md` | 工作日志自动索引，由脚本重写 | 提交 |
+| `logs/runtime/YYYY-MM/*.log` | build、emulator、npm、smoke、dev-web 等本机原始输出 | 不提交（除 [README](runtime/README.md) 外 gitignored） |
+
+原始日志不能写到仓库根目录，也不能写到 `logs/` 根目录；临时探针和测试 scratch 统一放 `.tmp/`。详见 [AGENTS.md](../AGENTS.md) 的“临时文件与日志”一节。
 
 ## 为什么放在仓库里
 

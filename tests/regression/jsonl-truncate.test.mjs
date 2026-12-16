@@ -1,12 +1,13 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import * as native from 'node:fs/promises'
-import { mkdirSync, mkdtempSync, rmSync } from 'node:fs'
-import { join, resolve } from 'node:path'
+import { rmSync } from 'node:fs'
+import { join } from 'node:path'
 import { Context } from '@deepseek-ai/cordis'
 import { SESSION_FORMAT_VERSION } from '@deepseek-ai/dsh-session'
 import { bundleFixture } from '../helpers/bundle-fixture.mjs'
 import { createNodeFsProvider } from '../smoke/fs-provider-node.mjs'
+import { createTempDir } from '../../scripts/workspace-paths.mjs'
 
 const api = await bundleFixture(new URL('./fixtures/jsonl-truncate-entry.mjs', import.meta.url), {
   'node:fs/promises': 'packages/host/core-fs/src/promises.ts',
@@ -20,8 +21,7 @@ function install(t, runtime) {
   t.after(() => api.setFileSystemProvider(undefined))
 }
 function temporary(t) {
-  mkdirSync('.probe-tmp', { recursive: true })
-  const dir = resolve(mkdtempSync(join('.probe-tmp', 'jsonl-truncate-')))
+  const dir = createTempDir('jsonl-truncate-')
   t.after(() => rmSync(dir, { recursive: true, force: true }))
   return dir
 }
