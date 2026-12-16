@@ -5,6 +5,7 @@
 | 日期 | 任务 | 状态 | 范围 |
 | --- | --- | --- | --- |
 | 2026-12-16 | [clean-unused-temporary-probe-and-smoke-artifacts](2026-12-16-clean-temp-smoke-artifacts.md) | done | chore |
+| 2026-12-16 | [ignore-local-issues-directory](2026-12-16-ignore-issues-directory.md) | done | docs, chore |
 | 2026-12-16 | [initialize-git-repository-and-sanitize-before-upload](2026-12-16-initialize-github-repo.md) | done | chore |
 | 2026-12-16 | [standardize-workspace-log-and-temporary-directories](2026-12-16-standardize-log-and-temp-dirs.md) | done | chores, docs, test |
 | 2026-12-12 | [Android WP08 文件选择与 WP10 普通外链边界](2026-12-12-android-browser-integration.md) | partial | android |

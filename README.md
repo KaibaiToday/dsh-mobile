@@ -75,4 +75,4 @@ node build/alias-map.mjs              # 看当前实现进度
 | txiki / APK arm64 构建 | ✅ 已完成；x86 AVD的ARM64转译规格通过，真实ARM64设备仍待验证 |
 | iOS 壳 | ⏳ 未开始，未宣称支持 |
 
-当前证据与未完成项见[缺口验证进度](ISSUES/2026-11-26-plugin-capability-gaps.md)及[无人值守集成日志](logs/2026-12-12-unattended-continuation.md)。上游完整双引擎 Vitest 契约执行器仍未实现，`test:contract` 会明确失败，不以未执行算通过。
+当前证据与未完成项保留在本机 `ISSUES/` 目录（按仓库约定不纳入版本控制），另见[无人值守集成日志](logs/2026-12-12-unattended-continuation.md)。上游完整双引擎 Vitest 契约执行器仍未实现，`test:contract` 会明确失败，不以未执行算通过。

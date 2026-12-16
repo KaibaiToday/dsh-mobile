@@ -11,7 +11,7 @@ scope: docs/issues
 
 ## 做了什么
 
-- 新增 [插件功能缺口清单](../ISSUES/2026-11-26-plugin-capability-gaps.md)，记录20项未处理问题（10项P1、10项P2），每项给出实际挂载范围、触发条件、消费者到host/provider的证据链、置信度和验收建议。
+- 新增本地插件功能缺口清单 `ISSUES/2026-11-26-plugin-capability-gaps.md`（不入库），记录20项未处理问题（10项P1、10项P2），每项给出实际挂载范围、触发条件、消费者到host/provider的证据链、置信度和验收建议。
 - 核查npm实际发布基线0.2.2-rc.5，按Android web+四层patch和生成的两个移动Agent预设判断功能，避免把规划profile、源码TODO、已禁用插件当成实际活跃故障。
 - 四路只读调研覆盖工具/Office/附件/扩展、持久化/goal/侧栏、UI/原生桥、网络/Worker/TLS/门禁；主代理复核关键源码及调用顺序，合并重复根因。
 - 更正上一轮搜索验收范围：根级tool-fs-search替换没有进入预设config.plugins，标准与Cordis移动预设仍加载桌面包。只读生成预设实际确认两项包名，列为GAP-01；本轮按用户要求不修复，也不改旧issues。

@@ -7,7 +7,7 @@ scope: host, profile, test, docs
 
 ## 目标
 
-修复 [bug1](../ISSUES/202611242142.txt) 中添加工作区不返回的问题，沿用[根因调查](2026-11-25-bug1-default-workspace-deadlock.md)的证据：默认初始化在 registry 队列内等待空 execFile 回调，导致后续 create 永久排队。不得修改上游。
+修复本地问题记录 `ISSUES/202611242142.txt`（不入库）中添加工作区不返回的问题，沿用[根因调查](2026-11-25-bug1-default-workspace-deadlock.md)的证据：默认初始化在 registry 队列内等待空 execFile 回调，导致后续 create 永久排队。不得修改上游。
 
 ## 做了什么
 

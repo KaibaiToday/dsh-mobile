@@ -9,7 +9,7 @@ scope: docs
 
 > 后续进展：已在[默认初始化阻塞调查](2026-11-25-bug1-default-workspace-deadlock.md)复现 initializeDefault → 空 execFile → registry 队列永久等待。这篇保留为首轮 Cookie/静态调查记录，不代表最终根因仅为 Cookie。
 
-阅读 [问题记录](../ISSUES/202611242142.txt#L1-L10)，调查 Android WebUI 添加工作区拿不到返回值的成因；不修改业务代码或上游，不把静态猜测当成设备复现。
+阅读本地问题记录 `ISSUES/202611242142.txt` 第 1–10 行（该文件不纳入版本控制），调查 Android WebUI 添加工作区拿不到返回值的成因；不修改业务代码或上游，不把静态猜测当成设备复现。
 
 ## 做了什么
 

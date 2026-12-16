@@ -1,6 +1,7 @@
 # workspace state
 node_modules/
 .workbuddy/
+ISSUES/
 .stage/
 .tmp/
 

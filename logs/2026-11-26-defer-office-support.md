@@ -12,7 +12,7 @@ scope: docs/issues
 ## 做了什么
 
 - 更新[修复计划](../docs/guides/2026-11-26-plugin-remediation-plan.md)：删除Office原生/WASM/远程backend预研与恢复交付，WP-15仅保留provider和移动UI。
-- 更新[问题清单](../ISSUES/2026-11-26-plugin-capability-gaps.md)的GAP-06：Office支持暂缓，仅保留服务/工具/技能/UI误公开的禁用与准确提示待办。保留普通文件上传、存储、下载与不依赖引擎的预览。
+- 更新本地问题清单 `ISSUES/2026-11-26-plugin-capability-gaps.md`（不入库）的GAP-06：Office支持暂缓，仅保留服务/工具/技能/UI误公开的禁用与准确提示待办。保留普通文件上传、存储、下载与不依赖引擎的预览。
 - 区分“支持需求暂缓”与“已实现”，原审计证据保留。本轮未实施能力禁用或修改任何运行时代码/配置。
 
 ## 验证

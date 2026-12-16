@@ -80,6 +80,7 @@ node scripts/toolchain.mjs                  # 当前解析出的工具路径与�
 | `scripts/` | 门禁与工具脚本 | 运行时依赖 |
 | `tests/contract`, `tests/smoke` | 借用上游测试、冒烟 | 新的期望值 |
 | `docs/` | 结论、架构、指南 | 会过期的截图 |
+| `ISSUES/` | 本地问题记录与原始报告（gitignored，不发布） | 依赖它的仓库内链接、发布文档 |
 | `.tmp/` | 临时探针、测试 scratch、一次性编译输出（gitignored） | 可提交产物、长期日志、秘密 |
 | `logs/` | 每个任务一篇日志 + 自动索引；本机原始日志只在 `logs/runtime/YYYY-MM/`（gitignored） | 手改 `INDEX.md`；在 `logs/` 根或仓库根写 `*.log`/`*.out` |
 
